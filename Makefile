@@ -1,0 +1,22 @@
+BUILD_DIR := ./build
+TARGET_EXEC_NAME := main
+TARGET_EXEC := $(BUILD_DIR)/$(TARGET_EXEC_NAME)
+NINJA_BUILD_FILE_NAME := build.ninja
+CPPC := clang++
+
+.DEFAULT_GOAL := run
+
+$(BUILD_DIR)/$(NINJA_BUILD_FILE_NAME): $(CMAKE_LISTS_FILE)
+	CXX=$(CPPC) cmake -S ./ -B $(BUILD_DIR) -G Ninja
+
+$(TARGET_EXEC): $(BUILD_DIR)/$(NINJA_BUILD_FILE_NAME)
+	ninja -C $(BUILD_DIR)
+
+.PHONY: run clean
+
+run: $(TARGET_EXEC)
+	$(TARGET_EXEC)
+
+clean: $(BUILD_DIR)
+	rm -rf $(BUILD_DIR)
+
