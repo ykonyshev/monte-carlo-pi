@@ -107,7 +107,7 @@ int main() {
             double took_ms = result_pair.second.count();
 
             std::println(file_stream, "{:.10f},{},{:.2f},{},{:.10f}", pi_approx,
-                         n, took_ms, concurrency, std::abs(M_PI - pi_approx));
+                         n, took_ms, concurrency, std::abs(std::numbers::pi - pi_approx));
             file_stream.flush();
         }
     }
